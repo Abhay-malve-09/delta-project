@@ -19,7 +19,7 @@ const User = require("./models/user.js");
 
 const listingRouter = require("./routes/listing.js"); 
 const reviewRouter = require("./routes/review.js");
-// const { parseArgs } = ("util");
+// const { parseArgs } = require("util");
 const userRouter = require("./routes/user.js");
 
 const dbUrl = process.env.ATLASDB_URL;
@@ -31,7 +31,7 @@ main()
    .catch((err) => {
     console.log(err);
    });
-   
+     
   async function main() {
     await mongoose.connect(dbUrl);
   }
@@ -43,7 +43,8 @@ main()
   app.use(methodOverride("_method"));
   app.engine("ejs", ejsMate);
   app.use(express.static(path.join(__dirname, "/public")));
-  
+  // app.use(passport.initialize());
+  // app.use(passport.session());  
 
 const store = MongoStore.create({
   mongoUrl: dbUrl,
@@ -59,14 +60,14 @@ store.on("error", () => {
 
 const sessionOptions= {
   store,
-  secret: "mysupersecretcode",
+  secret: process.env.SECRET,
   resave: false,
   saveUninitialized: true,
   cookie: {
     expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
     maxAge:  7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
-  }
+  },
 };
 
 // app.get("/", (req, res) => {
